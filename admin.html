@@ -49,10 +49,9 @@ a{color:inherit}
 
 /* Login */
 .auth-wrap{flex:1;display:grid;place-items:center;padding:36px 18px}
-.auth-card{width:100%;max-width:480px;display:grid;gap:16px}
+.auth-card{width:100%;max-width:400px;display:grid;gap:16px}
 .auth-head{display:grid;gap:6px}
-.eyebrow{font:700 11px var(--fh);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
-.auth-head h1{font-size:24px;color:var(--head)}
+.auth-head h1{font-size:22px;color:var(--head)}
 .auth-head p{margin:0;color:var(--muted);font-size:14px}
 .field{display:grid;gap:6px}
 .field label{font:600 12.5px var(--fh);color:var(--head)}
@@ -62,9 +61,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--cyan);outline-of
 .msg{padding:10px 12px;border-radius:10px;font-size:13.5px;border:1px solid var(--line);background:var(--soft);color:var(--head)}
 .msg.err{background:var(--err-bg);color:var(--err);border-color:transparent}
 .msg.ok{background:var(--ok-bg);color:var(--ok);border-color:transparent}
-.auth-acts{display:grid;gap:10px}
-.auth-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:6px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
-.link-btn{background:none;border:0;color:var(--accent);font:600 12.5px var(--fh);cursor:pointer;padding:0;text-decoration:underline}
 
 /* Dashboard */
 main{flex:1;padding:24px 0 48px}
@@ -145,9 +141,8 @@ pre.code{margin:0;padding:12px;border-radius:10px;background:var(--navy1);color:
  <div class="wrap">
   <a class="brand" href="index.html">
    <span class="mark">NSD</span>
-   <span><strong>NSD ASSOCIATES</strong><small>Admin Dashboard</small></span>
+   <span><strong>NSD ASSOCIATES</strong><small>Admin</small></span>
   </a>
-  <button class="nbtn" id="openSetup" type="button">Setup Guide</button>
   <a class="nbtn" href="index.html">Website</a>
   <button class="nbtn icon" id="themeBtn" type="button" aria-label="Toggle theme" title="Toggle theme">&#9680;</button>
   <button class="nbtn" id="logoutBtn" type="button" hidden>Sign Out</button>
@@ -158,35 +153,21 @@ pre.code{margin:0;padding:12px;border-radius:10px;background:var(--navy1);color:
 <section class="auth-wrap" id="authView">
  <form class="card auth-card" id="loginForm" novalidate>
   <div class="auth-head">
-   <span class="eyebrow">Restricted Access</span>
-   <h1>Sign in to NSD Admin</h1>
-   <p>View quotation enquiries, brochure downloads, visitor analytics, and update lead follow-up statuses.</p>
+   <h1>Admin Sign In</h1>
+   <p>Enter your passcode to view leads and site analytics.</p>
   </div>
 
   <div class="field">
-   <label for="epInput">Google Apps Script Web App URL</label>
-   <input id="epInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="url">
-  </div>
-
-  <div class="field">
-   <label for="keyInput">Admin Passcode</label>
+   <label for="keyInput">Passcode</label>
    <div class="input-row">
-    <input id="keyInput" type="password" placeholder="Enter your ADMIN_KEY" autocomplete="current-password">
+    <input id="keyInput" type="password" placeholder="Enter passcode" autocomplete="current-password" autofocus>
     <button class="btn sec sm" id="toggleKey" type="button">Show</button>
    </div>
   </div>
 
   <div id="authMsg" class="msg" hidden></div>
 
-  <div class="auth-acts">
-   <button class="btn cta" id="loginBtn" type="submit">Connect &amp; Open Dashboard</button>
-   <button class="btn sec" id="demoBtn" type="button">Preview Dashboard with Demo Data</button>
-  </div>
-
-  <div class="auth-foot">
-   <span>Passcode is verified by Apps Script, never stored in GitHub.</span>
-   <button class="link-btn" id="authSetupLink" type="button">How to get URL &amp; passcode</button>
-  </div>
+  <button class="btn cta" id="loginBtn" type="submit">Sign In</button>
  </form>
 </section>
 
@@ -207,7 +188,6 @@ pre.code{margin:0;padding:12px;border-radius:10px;background:var(--navy1);color:
     </div>
     <button class="btn sec sm" id="refreshBtn" type="button">Refresh</button>
     <button class="btn sec sm" id="csvBtn" type="button">Export CSV</button>
-    <button class="btn cta sm" id="connectLiveBtn" type="button" hidden>Connect Live</button>
    </div>
   </div>
 
@@ -302,31 +282,9 @@ pre.code{margin:0;padding:12px;border-radius:10px;background:var(--navy1);color:
  </div>
 </div>
 
-<!-- SETUP GUIDE MODAL -->
-<div class="modal-bg" id="setupModal" hidden>
- <div class="modal" role="dialog" aria-modal="true" aria-labelledby="smTitle">
-  <div class="modal-h">
-   <h3 id="smTitle">Connect Google Sheets, Email Alerts &amp; Live Admin</h3>
-   <button class="xbtn" id="smClose" type="button" aria-label="Close">&times;</button>
-  </div>
-  <ol class="steps">
-   <li>Create a new <strong>Google Sheet</strong> (e.g., <em>NSD Website Leads</em>) and open <strong>Extensions &rarr; Apps Script</strong>.</li>
-   <li>Copy the code from <a href="apps-script.gs" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">apps-script.gs</a> (or click <strong>Copy Script</strong> below), paste it into Apps Script, and set your own <code>ADMIN_KEY</code> passcode.</li>
-   <li>Click <strong>Deploy &rarr; New deployment &rarr; Web app</strong> (Execute as: <strong>Me</strong>, Who has access: <strong>Anyone</strong>) and copy the <code>/exec</code> URL.</li>
-   <li>Paste that URL into <code>CONFIG.FORM_ENDPOINT</code> in <code>index.html</code> (line 647) and push to GitHub—then sign in here with the URL and your <code>ADMIN_KEY</code>.</li>
-  </ol>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-   <button class="btn cta sm" id="copyGsBtn" type="button">Copy apps-script.gs Code</button>
-   <span id="copyGsStatus" style="font-size:13px;color:var(--muted)"></span>
-  </div>
-  <pre class="code" id="gsPreview">Loading apps-script.gs...</pre>
- </div>
-</div>
-
 <script>
 (function(){
- /* Optional: if you also want the URL prefilled here, paste the same FORM_ENDPOINT string below */
- var DEFAULT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx83d6RaiIX6iFptcfLRMvFlIjPy0gykZmekgms3CViBzyMv8y0Oxwp6BF1lAHnaUaa/exec';
+ var ENDPOINT = 'https://script.google.com/macros/s/AKfycbx83d6RaiIX6iFptcfLRMvFlIjPy0gykZmekgms3CViBzyMv8y0Oxwp6BF1lAHnaUaa/exec';
  var $=function(id){return document.getElementById(id)};
  var root=document.documentElement;
 
@@ -339,9 +297,7 @@ pre.code{margin:0;padding:12px;border-radius:10px;background:var(--navy1);color:
  });
 
  var state={
-  endpoint:'',
   key:'',
-  demo:false,
   rangeDays:30,
   typeFilter:'all',
   statusFilter:'all',
@@ -365,12 +321,10 @@ pre.code{margin:0;padding:12px;border-radius:10px;background:var(--navy1);color:
   el.className='msg'+(cls?' '+cls:'');el.textContent=txt;el.hidden=false;
  }
 
- /* Restore saved endpoint & session */
+ /* Restore active session if open */
  try{
-  var ep=localStorage.getItem('nsd_admin_endpoint')||DEFAULT_ENDPOINT;
-  if(ep)$('epInput').value=ep;
   var sk=sessionStorage.getItem('nsd_admin_key');
-  if(ep&&sk){state.endpoint=ep;state.key=sk;fetchLive(true);}
+  if(sk){state.key=sk;fetchLive(true);}
  }catch(e){}
 
  $('toggleKey').addEventListener('click',function(){
@@ -382,98 +336,49 @@ pre.code{margin:0;padding:12px;border-radius:10px;background:var(--navy1);color:
 
  $('loginForm').addEventListener('submit',function(ev){
   ev.preventDefault();
-  var ep=($('epInput').value||'').trim();
   var key=($('keyInput').value||'').trim();
-  if(!ep||!/^https:\/\/script\.google\.com\//i.test(ep)){
-   showAuthMsg('Please enter a valid Google Apps Script Web App URL (https://script.google.com/.../exec).','err');return;
-  }
-  if(!key){showAuthMsg('Please enter your Admin Passcode (ADMIN_KEY).','err');return;}
-  state.endpoint=ep;state.key=key;state.demo=false;
+  if(!key){showAuthMsg('Please enter your passcode.','err');return;}
+  state.key=key;
   fetchLive(false);
  });
 
- $('demoBtn').addEventListener('click',loadDemo);
- $('connectLiveBtn').addEventListener('click',function(){
-  $('dashView').hidden=true;$('authView').hidden=false;$('logoutBtn').hidden=true;
- });
  $('logoutBtn').addEventListener('click',function(){
-  state.key='';state.demo=false;state.leads=[];state.events=[];
+  state.key='';state.leads=[];state.events=[];
   try{sessionStorage.removeItem('nsd_admin_key')}catch(e){}
   $('keyInput').value='';showAuthMsg('');
   $('dashView').hidden=true;$('authView').hidden=false;$('logoutBtn').hidden=true;
  });
- $('refreshBtn').addEventListener('click',function(){
-  if(state.demo)render();else fetchLive(false);
- });
+ $('refreshBtn').addEventListener('click',function(){fetchLive(false)});
 
  function fetchLive(silent){
-  var btn=$('loginBtn');btn.disabled=true;btn.textContent='Connecting...';
+  var btn=$('loginBtn');btn.disabled=true;btn.textContent='Signing in...';
   $('refreshBtn').disabled=true;
-  if(!silent)showAuthMsg('Connecting to Google Apps Script...','');
-  var url=state.endpoint+(state.endpoint.indexOf('?')>-1?'&':'?')+'key='+encodeURIComponent(state.key);
+  if(!silent)showAuthMsg('Signing in...','');
+  var url=ENDPOINT+(ENDPOINT.indexOf('?')>-1?'&':'?')+'key='+encodeURIComponent(state.key);
   fetch(url,{method:'GET',cache:'no-store'})
    .then(function(r){return r.json()})
    .then(function(res){
-    btn.disabled=false;btn.textContent='Connect & Open Dashboard';$('refreshBtn').disabled=false;
+    btn.disabled=false;btn.textContent='Sign In';$('refreshBtn').disabled=false;
     if(!res||!res.ok){
-     showAuthMsg((res&&res.error)||'Authentication failed. Check your Apps Script URL and ADMIN_KEY.','err');
+     showAuthMsg((res&&res.error)||'Incorrect passcode.','err');
      if(silent){$('dashView').hidden=true;$('authView').hidden=false;}
      return;
     }
-    try{
-     localStorage.setItem('nsd_admin_endpoint',state.endpoint);
-     sessionStorage.setItem('nsd_admin_key',state.key);
-    }catch(e){}
-    state.demo=false;
+    try{sessionStorage.setItem('nsd_admin_key',state.key)}catch(e){}
     state.leads=res.leads||[];
     state.events=res.events||[];
     openDash();
    })
    .catch(function(){
-    btn.disabled=false;btn.textContent='Connect & Open Dashboard';$('refreshBtn').disabled=false;
-    showAuthMsg('Could not reach the endpoint. Make sure it is deployed as Web App with access set to "Anyone".','err');
+    btn.disabled=false;btn.textContent='Sign In';$('refreshBtn').disabled=false;
+    showAuthMsg('Unable to reach server. Please try again.','err');
    });
- }
-
- function loadDemo(){
-  var now=Date.now(),h=3600000,d=86400000;
-  state.demo=true;
-  state.leads=[
-   {id:'A4F91C02',ts:new Date(now-2*h).toISOString(),type:'enquiry',name:'Tariq Al-Mansoori',phone:'+971 50 482 1190',email:'tariq@gulfemissions.ae',location:'Sharjah, UAE',capacity:'3000 L/batch',message:'Looking for turnkey automatic plant with IBC + 20L can filling line and ISO 22241 lab kit.',status:'New',notes:'',lang:'en',tz:'Asia/Dubai'},
-   {id:'B81E3D10',ts:new Date(now-1*d).toISOString(),type:'brochure',name:'Samuel Okafor',phone:'+234 803 551 9042',email:'s.okafor@lagosfleet.ng',location:'Nigeria',capacity:'',message:'',status:'Contacted',notes:'Sent brochure & WhatsApp intro on 2000 L/batch model.',lang:'en',tz:'Africa/Lagos'},
-   {id:'C7720A19',ts:new Date(now-2*d).toISOString(),type:'enquiry',name:'Karim Benali',phone:'+212 661 304 881',email:'k.benali@atlastrans.ma',location:'Casablanca, Morocco',capacity:'2000 L/batch',message:'Besoin d\'un devis clé en main avec livraison au port de Tanger Med.',status:'Quoted',notes:'Quote #NSD-241 sent via email.',lang:'fr',tz:'Africa/Casablanca'},
-   {id:'D1049E55',ts:new Date(now-5*d).toISOString(),type:'enquiry',name:'Rajesh Nair',phone:'+91 98470 22145',email:'rajesh@keralalogistics.in',location:'Kochi, India',capacity:'1000 L/batch',message:'Planning plant in Ernakulam industrial area. Need power & space requirement.',status:'Won',notes:'Site visit scheduled next week.',lang:'en',tz:'Asia/Kolkata'},
-   {id:'E9281F04',ts:new Date(now-9*d).toISOString(),type:'brochure',name:'Faisal Al-Harbi',phone:'+966 55 892 4410',email:'faisal@riyadhchemical.sa',location:'Saudi Arabia',capacity:'',message:'',status:'New',notes:'',lang:'ar',tz:'Asia/Riyadh'}
-  ];
-  state.events=[
-   {ts:new Date(now-1*h).toISOString(),t:'page_view',d:'',lang:'en',country:'UAE'},
-   {ts:new Date(now-2*h).toISOString(),t:'enquiry_sent',d:'3000 L/batch',lang:'en',country:'UAE'},
-   {ts:new Date(now-3*h).toISOString(),t:'whatsapp',d:'builder',lang:'en',country:'India'},
-   {ts:new Date(now-5*h).toISOString(),t:'page_view',d:'',lang:'en',country:'India'},
-   {ts:new Date(now-8*h).toISOString(),t:'page_view',d:'',lang:'ar',country:'Saudi Arabia'},
-   {ts:new Date(now-12*h).toISOString(),t:'email_copy',d:'info@nsdassociates.com',lang:'en',country:'Saudi Arabia'},
-   {ts:new Date(now-1*d).toISOString(),t:'page_view',d:'',lang:'en',country:'Nigeria'},
-   {ts:new Date(now-1*d).toISOString(),t:'brochure_request',d:'',lang:'en',country:'Nigeria'},
-   {ts:new Date(now-1*d).toISOString(),t:'brochure_download',d:'',lang:'en',country:'Nigeria'},
-   {ts:new Date(now-2*d).toISOString(),t:'page_view',d:'',lang:'fr',country:'Morocco'},
-   {ts:new Date(now-2*d).toISOString(),t:'whatsapp',d:'floating',lang:'fr',country:'Morocco'},
-   {ts:new Date(now-2*d).toISOString(),t:'enquiry_sent',d:'2000 L/batch',lang:'fr',country:'Morocco'},
-   {ts:new Date(now-4*d).toISOString(),t:'page_view',d:'',lang:'en',country:'Kenya'},
-   {ts:new Date(now-5*d).toISOString(),t:'page_view',d:'',lang:'en',country:'India'},
-   {ts:new Date(now-5*d).toISOString(),t:'whatsapp',d:'form',lang:'en',country:'India'},
-   {ts:new Date(now-6*d).toISOString(),t:'page_view',d:'',lang:'en',country:'Oman'},
-   {ts:new Date(now-9*d).toISOString(),t:'page_view',d:'',lang:'ar',country:'Saudi Arabia'},
-   {ts:new Date(now-9*d).toISOString(),t:'brochure_download',d:'',lang:'ar',country:'Saudi Arabia'}
-  ];
-  openDash();
  }
 
  function openDash(){
   $('authView').hidden=true;$('dashView').hidden=false;$('logoutBtn').hidden=false;
-  var mb=$('modeBadge');
-  mb.className='status-pill'+(state.demo?' demo':'');
-  $('modeText').textContent=state.demo?'Demo Preview Mode':'Live Connected';
-  $('connectLiveBtn').hidden=!state.demo;
+  $('modeBadge').className='status-pill';
+  $('modeText').textContent='Live Connected';
   $('syncInfo').textContent='Last synced: '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});
   render();
  }
@@ -619,12 +524,11 @@ pre.code{margin:0;padding:12px;border-radius:10px;background:var(--navy1);color:
   var lead=findLead(id);if(!lead)return Promise.resolve(false);
   if(status!==undefined)lead.status=status;
   if(notes!==undefined)lead.notes=notes;
-  if(state.demo){render();return Promise.resolve(true);}
 
   var qs='?action=update&key='+encodeURIComponent(state.key)+'&id='+encodeURIComponent(id);
   if(status!==undefined)qs+='&status='+encodeURIComponent(status);
   if(notes!==undefined)qs+='&notes='+encodeURIComponent(notes);
-  var base=state.endpoint.split('?')[0];
+  var base=ENDPOINT.split('?')[0];
   return fetch(base+qs,{method:'GET',cache:'no-store'})
    .then(function(r){return r.json()})
    .then(function(res){render();return Boolean(res&&res.ok)})
@@ -661,8 +565,8 @@ pre.code{margin:0;padding:12px;border-radius:10px;background:var(--navy1);color:
   saveLeadUpdate(state.activeLeadId,$('lmStatus').value,$('lmNotes').value).then(function(ok){
    btn.disabled=false;btn.textContent='Save Changes';
    var m=$('lmMsg');m.hidden=false;
-   if(ok){m.className='msg ok';m.textContent=state.demo?'Updated in demo preview.':'Saved to Google Sheet.';}
-   else{m.className='msg err';m.textContent='Could not save to Google Sheet. Check connection.';}
+   if(ok){m.className='msg ok';m.textContent='Saved.';}
+   else{m.className='msg err';m.textContent='Could not save changes. Please try again.';}
   });
  });
 
@@ -683,26 +587,6 @@ pre.code{margin:0;padding:12px;border-radius:10px;background:var(--navy1);color:
   document.body.appendChild(a);a.click();a.remove();
  });
 
- /* Setup Guide Modal */
- function openSetup(){
-  $('setupModal').hidden=false;
-  fetch('apps-script.gs',{cache:'no-store'}).then(function(r){
-   if(!r.ok)throw new Error();return r.text();
-  }).then(function(txt){$('gsPreview').textContent=txt}).catch(function(){
-   $('gsPreview').textContent='Open apps-script.gs in your repository to copy the Apps Script code.';
-  });
- }
- $('openSetup').addEventListener('click',openSetup);
- $('authSetupLink').addEventListener('click',openSetup);
- $('smClose').addEventListener('click',function(){$('setupModal').hidden=true});
- $('setupModal').addEventListener('click',function(ev){if(ev.target===$('setupModal'))$('setupModal').hidden=true});
- $('copyGsBtn').addEventListener('click',function(){
-  var txt=$('gsPreview').textContent;
-  navigator.clipboard.writeText(txt).then(function(){
-   $('copyGsStatus').textContent='Copied to clipboard!';
-   setTimeout(function(){$('copyGsStatus').textContent=''},2500);
-  },function(){$('copyGsStatus').textContent='Select and copy from the box below.'});
- });
 })();
 </script>
 </body>

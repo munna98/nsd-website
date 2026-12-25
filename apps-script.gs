@@ -235,12 +235,12 @@ function sendLeadNotification_(id, data, loc, tsIso) {
       loc ? `Project Location: ${loc}` : '',
       '',
       'Our engineering team will review your requirements and get back to you shortly by phone, WhatsApp, or email.',
-      'For urgent enquiries, you can reach us directly on WhatsApp/Phone: +91 999 5986 999.',
+      'For urgent enquiries, you can reach us directly on WhatsApp/Phone: +91 99475 00365.',
       '',
       'Best regards,',
       'NSD Associates',
       'Kavanur, Malappuram, Kerala 673639, India',
-      'info@nsdassociates.com | +91 999 5986 999'
+      'info@nsdassociates.com | +91 99475 00365'
     ].filter(Boolean).join('\n');
 
     try {
